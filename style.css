@@ -1,0 +1,398 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+  color: #23332f;
+  background: #f6f7f3;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --green: #277568;
+  --green-dark: #1d5e54;
+  --muted: #78827d;
+  --line: #e7ebe5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 0%, rgba(216, 233, 221, 0.48), transparent 34rem),
+    #f6f7f3;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100% - 40px, 760px);
+  margin: 0 auto;
+  padding: 66px 0 36px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 34px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #d5e5dc;
+  border-radius: 16px;
+  background: #e8f1eb;
+  color: var(--green);
+  font-size: 21px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #829089;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 5px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.page-intro {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.entry-card {
+  padding: 28px 30px 24px;
+  border: 1px solid #e8ece6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(34, 57, 48, 0.045);
+}
+
+.section-heading,
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading {
+  margin-bottom: 23px;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.time-note,
+.optional {
+  color: #89938e;
+  font-size: 11px;
+}
+
+.measurements {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  color: #4b5a54;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.unit {
+  margin-left: 4px;
+  color: #929b96;
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid #e1e7e1;
+  border-radius: 9px;
+  outline: none;
+  background: #fcfdfb;
+  color: #273731;
+  font-size: 13px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.field input::placeholder {
+  color: #b2bbb5;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #76a99b;
+  box-shadow: 0 0 0 3px rgba(39, 117, 104, 0.1);
+}
+
+.details-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 19px;
+}
+
+.optional {
+  margin-left: 4px;
+  font-weight: 400;
+}
+
+.form-footer {
+  display: flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 21px;
+}
+
+.form-message {
+  margin: 0;
+  color: #a7473c;
+  font-size: 12px;
+}
+
+.form-message:empty {
+  display: none;
+}
+
+button {
+  display: inline-flex;
+  min-width: 134px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--green);
+  color: #fff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  background: var(--green-dark);
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(39, 117, 104, 0.28);
+  outline-offset: 3px;
+}
+
+button span {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.history-section {
+  margin-top: 38px;
+}
+
+.history-heading {
+  margin-bottom: 16px;
+}
+
+.record-count {
+  color: #89938e;
+  font-size: 11px;
+}
+
+.record-list {
+  display: grid;
+  gap: 11px;
+}
+
+.empty-state {
+  padding: 28px 20px;
+  border: 1px dashed #dfe5de;
+  border-radius: 14px;
+  color: #89938e;
+  text-align: center;
+  font-size: 12px;
+}
+
+.record-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 20px;
+  padding: 19px 21px;
+  border: 1px solid #e8ece6;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(34, 57, 48, 0.025);
+}
+
+.record-time {
+  margin: 0;
+  color: #87918b;
+  font-size: 11px;
+}
+
+.record-values {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+.record-reading {
+  color: #253831;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.record-separator,
+.record-units {
+  color: #a2aaa4;
+  font-size: 11px;
+}
+
+.record-pulse {
+  color: #65736c;
+  font-size: 12px;
+}
+
+.record-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.medication-tag {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #edf5f0;
+  color: #477965;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.medication-tag.is-unmedicated {
+  background: #f3f2ed;
+  color: #7d7868;
+}
+
+.record-notes {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-top: 11px;
+  border-top: 1px solid #eff1ed;
+  color: #6d7872;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.record-notes strong {
+  margin-right: 7px;
+  color: #939c96;
+  font-weight: 500;
+}
+
+.page-footer {
+  margin-top: 28px;
+  color: #9aa39d;
+  text-align: center;
+  font-size: 10px;
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 28px, 460px);
+    padding-top: 38px;
+  }
+
+  .page-header {
+    gap: 13px;
+    margin-bottom: 25px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .entry-card {
+    padding: 22px 18px 18px;
+  }
+
+  .measurements {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .details-row {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    margin-top: 15px;
+  }
+
+  .form-footer {
+    align-items: flex-end;
+  }
+
+  .form-message {
+    max-width: 55%;
+  }
+
+  button {
+    min-width: 122px;
+  }
+
+  .record-card {
+    padding: 16px;
+  }
+
+  .record-reading {
+    font-size: 20px;
+  }
+}

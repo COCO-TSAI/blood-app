@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>日常血壓紀錄</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="page-header">
+      <div class="brand-mark" aria-hidden="true">♥</div>
+      <div>
+        <p class="eyebrow">PERSONAL HEALTH LOG</p>
+        <h1>日常血壓紀錄</h1>
+        <p class="page-intro">簡單記下每一次測量，方便日後查看。</p>
+      </div>
+    </header>
+
+    <section class="entry-card" aria-labelledby="entry-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">NEW ENTRY</p>
+          <h2 id="entry-heading">新增紀錄</h2>
+        </div>
+        <span class="time-note">儲存時自動記錄時間</span>
+      </div>
+
+      <form id="record-form" novalidate>
+        <div class="measurements">
+          <div class="field">
+            <label for="systolic">收縮壓 <span class="unit">mmHg</span></label>
+            <input id="systolic" name="systolic" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 120" required>
+          </div>
+          <div class="field">
+            <label for="diastolic">舒張壓 <span class="unit">mmHg</span></label>
+            <input id="diastolic" name="diastolic" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 80" required>
+          </div>
+          <div class="field">
+            <label for="pulse">脈搏 <span class="unit">次／分鐘</span></label>
+            <input id="pulse" name="pulse" type="number" min="1" step="1" inputmode="numeric" placeholder="例如 72" required>
+          </div>
+        </div>
+
+        <div class="details-row">
+          <div class="field medication-field">
+            <label for="medication">用藥</label>
+            <select id="medication" name="medication">
+              <option value="無">無</option>
+              <option value="已服藥">已服藥</option>
+              <option value="未服藥">未服藥</option>
+            </select>
+          </div>
+          <div class="field notes-field">
+            <label for="notes">備註 <span class="optional">選填</span></label>
+            <input id="notes" name="notes" type="text" maxlength="300" placeholder="例如：早餐後">
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+          <button type="submit"><span aria-hidden="true">＋</span> 儲存紀錄</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="history-section" aria-labelledby="history-heading">
+      <div class="history-heading">
+        <div>
+          <p class="eyebrow">YOUR HISTORY</p>
+          <h2 id="history-heading">紀錄清單</h2>
+        </div>
+        <span id="record-count" class="record-count">0 筆紀錄</span>
+      </div>
+      <div id="record-list" class="record-list" aria-live="polite"></div>
+    </section>
+
+    <footer class="page-footer">紀錄僅儲存在此瀏覽器中。</footer>
+  </main>
+</body>
+</html>
