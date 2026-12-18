@@ -1,8 +1,53 @@
 const STORAGE_KEY = "daily-blood-pressure-records";
+const THEME_STORAGE_KEY = "blood-pressure-theme";
 const form = document.querySelector("#record-form");
 const recordList = document.querySelector("#record-list");
 const recordCount = document.querySelector("#record-count");
 const formMessage = document.querySelector("#form-message");
+const themeToggle = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector("#theme-icon");
+const themeLabel = document.querySelector("#theme-label");
+const themeStatus = document.querySelector("#theme-status");
+const themeColor = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+  themeToggle.setAttribute("aria-label", isDark ? "切換為淺色模式" : "切換為深色模式");
+  themeIcon.textContent = isDark ? "☾" : "☀";
+  themeLabel.textContent = isDark ? "深色" : "淺色";
+  themeColor.setAttribute("content", isDark ? "#121916" : "#f6f7f3");
+}
+
+function initializeTheme() {
+  let theme = "light";
+
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      theme = savedTheme;
+    }
+  } catch (error) {
+    themeStatus.textContent = "無法讀取主題偏好，本次使用淺色模式。";
+    console.error("讀取主題偏好失敗：", error);
+  }
+
+  applyTheme(theme);
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    themeStatus.textContent = "";
+  } catch (error) {
+    themeStatus.textContent = "無法保存主題偏好，本次切換仍會保留。";
+    console.error("儲存主題偏好失敗：", error);
+  }
+});
 
 function readRecords() {
   try {
@@ -131,4 +176,5 @@ form.addEventListener("submit", (event) => {
   formMessage.textContent = "紀錄已儲存。";
 });
 
+initializeTheme();
 renderRecords();
